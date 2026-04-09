@@ -1,0 +1,78 @@
+# =============================================================================
+# LLM Code Review Assistant — Training Configuration
+# =============================================================================
+
+dataset:
+  raw_path: "./data/raw/pr_diffs.jsonl"
+  processed_path: "./data/processed/"
+  train_split: 0.85
+  val_split: 0.10
+  test_split: 0.05
+  max_samples: 80000
+  seed: 42
+
+  synthetic:
+    enabled: true
+    ratio: 0.20                  # 20% synthetic augmented data
+    mutation_types:
+      - off_by_one
+      - null_dereference
+      - sql_injection
+      - hardcoded_secrets
+      - missing_error_handling
+      - resource_leak
+      - race_condition
+      - insecure_api
+
+training:
+  output_dir: "./models/fine_tuned"
+  num_train_epochs: 3
+  per_device_train_batch_size: 4
+  per_device_eval_batch_size: 4
+  gradient_accumulation_steps: 4
+  learning_rate: 2.0e-4
+  weight_decay: 0.001
+  warmup_ratio: 0.03
+  lr_scheduler_type: "cosine"
+  max_grad_norm: 1.0
+  fp16: false
+  bf16: true
+  logging_steps: 25
+  evaluation_strategy: "steps"
+  eval_steps: 200
+  save_strategy: "steps"
+  save_steps: 200
+  save_total_limit: 3
+  load_best_model_at_end: true
+  metric_for_best_model: "eval_f1"
+  greater_is_better: true
+  report_to: "wandb"
+  run_name: "codellama-code-review-v1"
+  dataloader_num_workers: 4
+  group_by_length: true
+
+sft:
+  packing: false
+  max_seq_length: 2048
+  dataset_text_field: "text"
+
+evaluation:
+  metrics:
+    - precision
+    - recall
+    - f1
+    - false_positive_rate
+    - bleu
+    - rouge_l
+  target_false_positive_rate: 0.08
+  target_recall: 0.73
+  benchmark_against_linters: true
+
+wandb:
+  project: "llm-code-review"
+  entity: null
+  tags:
+    - "codellama"
+    - "lora"
+    - "code-review"
+    - "bug-detection"

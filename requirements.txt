@@ -1,0 +1,51 @@
+# =============================================================================
+# LLM Code Review Assistant — Requirements
+# =============================================================================
+
+# Core ML / LLM
+torch>=2.1.0
+transformers>=4.38.0
+peft>=0.9.0
+trl>=0.8.0
+bitsandbytes>=0.43.0
+accelerate>=0.27.0
+datasets>=2.17.0
+sentencepiece>=0.1.99
+tokenizers>=0.15.0
+
+# Evaluation
+scikit-learn>=1.4.0
+nltk>=3.8.1
+rouge-score>=0.1.2
+numpy>=1.26.0
+pandas>=2.1.0
+
+# API
+fastapi>=0.109.0
+uvicorn[standard]>=0.27.0
+pydantic>=2.5.0
+python-multipart>=0.0.9
+httpx>=0.27.0
+
+# Data collection
+requests>=2.31.0
+tqdm>=4.66.0
+
+# Configuration
+pyyaml>=6.0.1
+
+# Experiment tracking
+wandb>=0.16.0
+
+# Frontend
+streamlit>=1.32.0
+plotly>=5.19.0
+
+# Testing
+pytest>=8.0.0
+pytest-asyncio>=0.23.0
+httpx>=0.27.0
+
+# Utilities
+python-dotenv>=1.0.0
+loguru>=0.7.2

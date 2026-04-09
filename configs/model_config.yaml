@@ -1,0 +1,48 @@
+# =============================================================================
+# LLM Code Review Assistant — Model Configuration
+# =============================================================================
+
+base_model:
+  name: "codellama/CodeLlama-7b-Instruct-hf"
+  alternatives:
+    - "deepseek-ai/deepseek-coder-6.7b-instruct"
+    - "bigcode/starcoder2-7b"
+  trust_remote_code: true
+  torch_dtype: "bfloat16"
+
+quantization:
+  load_in_4bit: true
+  bnb_4bit_compute_dtype: "bfloat16"
+  bnb_4bit_quant_type: "nf4"
+  bnb_4bit_use_double_quant: true
+
+lora:
+  r: 16
+  lora_alpha: 32
+  target_modules:
+    - "q_proj"
+    - "v_proj"
+    - "k_proj"
+    - "o_proj"
+    - "gate_proj"
+    - "up_proj"
+    - "down_proj"
+  lora_dropout: 0.05
+  bias: "none"
+  task_type: "CAUSAL_LM"
+
+generation:
+  max_new_tokens: 512
+  temperature: 0.2
+  top_p: 0.9
+  top_k: 50
+  do_sample: true
+  repetition_penalty: 1.1
+  pad_token_id: 2
+
+inference:
+  batch_size: 4
+  max_length: 2048
+  device_map: "auto"
+  cache_dir: "./models/cache"
+  adapter_path: "./models/fine_tuned"
