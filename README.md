@@ -13,10 +13,7 @@
 [Architecture](#-architecture) · [Quick Start](#-quick-start) · [Training](#-training) · [API Docs](#-api-reference) · [Results](#-results)
 
 </div>
-
----
-
-## 🎯 Overview
+🎯 Overview
 
 An end-to-end **LLM-powered code review system** that automates the first pass of Pull Request reviews. The system detects bugs, security vulnerabilities, code smells, and bad practices — and generates human-like review comments with explanations and fix suggestions.
 
@@ -282,5 +279,6 @@ training:
 ## 📄 License
 
 MIT License — see [LICENSE](LICENSE) for details.
-#   C o d e G u r a d i a n  
+#   C o d e G u r a d i a n 
+ 
  
